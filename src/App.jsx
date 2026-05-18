@@ -217,7 +217,7 @@ const localeContent = {
             links: [
               {
                 label: "Repo",
-                url: "https://github.com/VanessaLin9/job-application-automation",
+                url: "https://github.com/VanessaLin9/jd-automation",
               },
             ],
           },
@@ -439,7 +439,7 @@ const localeContent = {
             links: [
               {
                 label: "Repo",
-                url: "https://github.com/VanessaLin9/job-application-automation",
+                url: "https://github.com/VanessaLin9/jd-automation",
               },
             ],
           },
