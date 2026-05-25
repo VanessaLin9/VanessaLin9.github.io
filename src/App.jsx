@@ -275,6 +275,29 @@ const localeContent = {
               },
             ],
           },
+          {
+            id: "sci-search",
+            label: "Current Experiment / MVP",
+            accent: true,
+            title: "sci-search",
+            body: "生命科學文獻監控與 digest workflow 的 MVP，從 RSS 抓取、過濾、摘要到每日預覽與 email digest。",
+            detail:
+              "這是目前比較明確把生命科學背景、workflow automation、LLM 輔助分類摘要與公開可見工程成果接在一起的橋接作品。它還是 MVP，但已經是一條從 source ingestion、routing、digest 到 publishing 的完整資訊處理流程。",
+            tags: ["RSS Pipeline", "LLM Routing", "GitHub Actions"],
+            x: "49%",
+            y: "72%",
+            size: "sm",
+            links: [
+              {
+                label: "Repo",
+                url: "https://github.com/VanessaLin9/sci-search/",
+              },
+              {
+                label: "Demo",
+                url: "https://vanessalin9.github.io/sci-search/",
+              },
+            ],
+          },
         ],
       },
     ],
@@ -494,6 +517,29 @@ const localeContent = {
               {
                 label: "Repo",
                 url: "https://github.com/VanessaLin9/GHrecord-P05",
+              },
+            ],
+          },
+          {
+            id: "sci-search",
+            label: "Current Experiment / MVP",
+            accent: true,
+            title: "sci-search",
+            body: "An MVP for life-science paper monitoring and digest workflow, from RSS ingestion and filtering to daily previews and email digests.",
+            detail:
+              "This is the clearest bridge so far between my life-science background, workflow automation, LLM-assisted routing and summarization, and a publicly visible engineering result. It is still an MVP, but it already forms a complete information workflow from source ingestion to routing, digest generation, and publishing.",
+            tags: ["RSS Pipeline", "LLM Routing", "GitHub Actions"],
+            x: "49%",
+            y: "72%",
+            size: "sm",
+            links: [
+              {
+                label: "Repo",
+                url: "https://github.com/VanessaLin9/sci-search/",
+              },
+              {
+                label: "Demo",
+                url: "https://vanessalin9.github.io/sci-search/",
               },
             ],
           },
