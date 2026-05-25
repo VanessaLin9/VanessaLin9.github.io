@@ -293,8 +293,12 @@ const localeContent = {
                 url: "https://github.com/VanessaLin9/sci-search/",
               },
               {
-                label: "Demo",
+                label: "Preview",
                 url: "https://vanessalin9.github.io/sci-search/",
+              },
+              {
+                label: "Write-up",
+                url: "https://vanessa7591.medium.com/%E4%B8%8D%E6%98%AF%E5%8F%AB-llm-%E6%91%98%E8%AB%96%E6%96%87%E8%80%8C%E5%B7%B2-%E6%88%91%E6%80%8E%E9%BA%BC%E6%8A%8A%E7%A0%94%E7%A9%B6%E6%96%87%E7%8D%BB-digest-%E6%8B%86%E6%88%90%E5%8F%AF%E6%AF%8F%E5%A4%A9%E5%9F%B7%E8%A1%8C%E7%9A%84-data-pipeline-d31ed0c91c15",
               },
             ],
           },
@@ -538,8 +542,12 @@ const localeContent = {
                 url: "https://github.com/VanessaLin9/sci-search/",
               },
               {
-                label: "Demo",
+                label: "Preview",
                 url: "https://vanessalin9.github.io/sci-search/",
+              },
+              {
+                label: "Write-up",
+                url: "https://vanessa7591.medium.com/%E4%B8%8D%E6%98%AF%E5%8F%AB-llm-%E6%91%98%E8%AB%96%E6%96%87%E8%80%8C%E5%B7%B2-%E6%88%91%E6%80%8E%E9%BA%BC%E6%8A%8A%E7%A0%94%E7%A9%B6%E6%96%87%E7%8D%BB-digest-%E6%8B%86%E6%88%90%E5%8F%AF%E6%AF%8F%E5%A4%A9%E5%9F%B7%E8%A1%8C%E7%9A%84-data-pipeline-d31ed0c91c15",
               },
             ],
           },
