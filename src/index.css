@@ -1,5 +1,18 @@
+/**
+ * 全站樣式（單檔）。修 UI / 版面時可對照區塊註解。
+ *
+ * 區塊地圖：
+ * - :root：色彩與陰影 token
+ * - .app-shell / .ambient：殼層與背景光球
+ * - .topbar* / .locale-* / .social-*：頂部列、語系、社群
+ * - .viewport / .slides / .slide*：投影片軌道與單頁版面
+ * - .intro-* / .story-* / .work-* / .projects-* / .orbit-*：各投影片專屬版面
+ * - .hud / .progress / .slide-dot：底部導覽
+ * - @media (max-width: 1100px)：窄螢幕改為垂直捲動版面
+ */
 @import "tailwindcss";
 
+/* 設計 token：背景、文字、強調色、陰影 */
 :root {
   --bg: #e3dada;
   --bg-layer: rgba(255, 255, 255, 0.26);
@@ -43,6 +56,7 @@ a {
   font: inherit;
 }
 
+/* 殼層與背景氛圍光球 */
 .app-shell {
   position: relative;
   min-height: 100vh;
@@ -84,6 +98,7 @@ a {
   animation-delay: -10s;
 }
 
+/* 頂部列：品牌、導覽、社群、語系 */
 .topbar {
   position: fixed;
   top: 0;
@@ -215,6 +230,7 @@ a {
   color: #fff9f7;
 }
 
+/* 主視窗與橫向投影片軌道 */
 .viewport {
   width: 100vw;
   height: 100vh;
@@ -267,6 +283,7 @@ a {
   margin: 0 auto;
 }
 
+/* intro 投影片版面 */
 .intro-grid {
   grid-template-columns: minmax(0, 1fr) minmax(320px, 0.7fr);
   align-items: center;
@@ -661,6 +678,7 @@ h1,
   max-width: none;
 }
 
+/* Selected Work：軌道展示 + 右側詳情 */
 .showcase-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.7fr);
@@ -939,6 +957,7 @@ h1,
   text-decoration: none;
 }
 
+/* 底部 HUD：進度條與上一頁 / 下一頁 */
 .hud {
   position: fixed;
   right: 2rem;
@@ -1048,6 +1067,7 @@ h1,
   }
 }
 
+/* 減少動態時關閉動畫 */
 @media (prefers-reduced-motion: reduce) {
   .slides,
   .progress-fill,
@@ -1061,6 +1081,7 @@ h1,
   }
 }
 
+/* 窄螢幕：改垂直捲動，解除桌面橫向軌道鎖定 */
 @media (max-width: 1100px) {
   html,
   body {
