@@ -1,3 +1,15 @@
+/**
+ * 個人站主要 UI（幾乎全部邏輯都在這個檔案）。
+ *
+ * 功能地圖（修功能時可先對照這裡）：
+ * - socialLinks / *Icon：頂部社群連結與 SVG 圖示
+ * - localeContent：繁中 / 英文文案與投影片資料（含 Selected Work 作品列表）
+ * - getLocale* / updateMeta* / updateLink*：語系路徑與 document meta / OG / hreflang
+ * - useSlideNavigation：桌面橫向投影片切換（滾輪 / 鍵盤 / 觸控）；≤1100px 改垂直捲動
+ * - App：殼層、頂部列、各投影片渲染、作品軌道互動、底部 HUD
+ *
+ * 投影片 id 順序：intro → about → work → strengths → projects
+ */
 import { useEffect, useMemo, useState } from "react";
 import {
   ArrowLeft,
@@ -17,12 +29,14 @@ import {
   useTransform,
 } from "motion/react";
 
+/** 頂部列外連：GitHub / LinkedIn / CakeResume */
 const socialLinks = {
   github: "https://github.com/VanessaLin9",
   linkedin: "https://www.linkedin.com/in/tzu-chi-lin-vanessa/?locale=en_US",
   cakeresume: "https://www.cakeresume.com/vanessa-lin-6c846e",
 };
 
+/** 社群圖示（inline SVG，供 topbar social-links 使用） */
 function GitHubIcon() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -56,6 +70,10 @@ function CakeResumeIcon() {
   );
 }
 
+/**
+ * 雙語內容來源。改文案、作品、經歷、CTA 文字時編輯這裡。
+ * 結構：buttons / labels / slides[]；projects 投影片含作品 id、連結、軌道座標。
+ */
 const localeContent = {
   zh: {
     brandTitle: "Workflow / Integration / Product Systems",
@@ -557,6 +575,7 @@ const localeContent = {
   },
 };
 
+/** 從 URL 路徑（/en/）或 ?lang= 推斷語系；無法判斷時回傳 null */
 function getLocaleFromLocation() {
   if (typeof window === "undefined") return null;
   const { pathname, search } = window.location;
@@ -567,22 +586,30 @@ function getLocaleFromLocation() {
   return pathname === "/" ? "zh" : null;
 }
 
+/** 語系對應的公開路徑：en → /en/，zh → / */
 function getLocalePath(locale) {
   return locale === "en" ? "/en/" : "/";
 }
 
+/** 更新 <meta> content（title / description / OG / Twitter） */
 function updateMetaTag(selector, content) {
   const element = document.querySelector(selector);
   if (!element || !content) return;
   element.setAttribute("content", content);
 }
 
+/** 更新 <link> href（canonical / hreflang） */
 function updateLinkTag(selector, href) {
   const element = document.querySelector(selector);
   if (!element || !href) return;
   element.setAttribute("href", href);
 }
 
+/**
+ * 投影片導覽狀態。
+ * 桌面：橫向 slides + 滾輪 / 方向鍵 / 觸控滑動切換。
+ * 窄螢幕（≤1100px）：改用垂直 scrollIntoView，避免鎖滾輪。
+ */
 function useSlideNavigation(total) {
   const [currentIndex, setCurrentIndex] = useState(0);
 
@@ -666,7 +693,11 @@ function useSlideNavigation(total) {
   return { currentIndex, goToSlide };
 }
 
+/**
+ * 站點根元件：語系、投影片導覽、頂部列、各 slide UI、作品軌道、底部 HUD。
+ */
 function App() {
+  // 語系：URL → localStorage → browser language
   const [locale, setLocale] = useState(() => {
     if (typeof window === "undefined") return "zh";
     const urlLocale = getLocaleFromLocation();
@@ -682,6 +713,7 @@ function App() {
   const metaImageUrl = `${siteOrigin}/og-card.png`;
   const { currentIndex, goToSlide } = useSlideNavigation(slides.length);
   const projectSlide = slides.find((slide) => slide.id === "projects");
+  // Selected Work：目前選中的作品（軌道節點 + 右側詳情）
   const [activeProjectId, setActiveProjectId] = useState(
     projectSlide?.projects[0]?.id ?? "trackvest"
   );
@@ -703,6 +735,7 @@ function App() {
       })),
     []
   );
+  // 作品軌道滑鼠光暈；intro / project detail 卡片 3D tilt
   const [orbitSpotlight, setOrbitSpotlight] = useState({ x: 50, y: 48 });
   const activeProject =
     projectSlide?.projects.find((project) => project.id === activeProjectId) ??
@@ -756,6 +789,7 @@ function App() {
     },
   ];
 
+  // 切換語系時：寫入 localStorage、同步 URL、更新 document meta / OG / hreflang
   useEffect(() => {
     window.localStorage.setItem("site-locale", locale);
     document.documentElement.lang = locale === "zh" ? "zh-Hant" : "en";
@@ -784,12 +818,14 @@ function App() {
     );
   }, [content.meta, locale]);
 
+  // 語系切換後若目前作品 id 不存在，回到該語系第一筆作品
   useEffect(() => {
     if (!projectSlide?.projects.some((project) => project.id === activeProjectId)) {
       setActiveProjectId(projectSlide?.projects[0]?.id ?? "trackvest");
     }
   }, [activeProjectId, projectSlide]);
 
+  /** 作品軌道：滑鼠移動更新 spotlight 位置 */
   const handleOrbitMove = (event) => {
     const rect = event.currentTarget.getBoundingClientRect();
     const x = ((event.clientX - rect.left) / rect.width) * 100;
@@ -797,10 +833,12 @@ function App() {
     setOrbitSpotlight({ x, y });
   };
 
+  /** 滑鼠離開軌道時把 spotlight 拉回中心 */
   const resetOrbitMove = () => {
     setOrbitSpotlight({ x: 50, y: 48 });
   };
 
+  /** intro / project detail 卡片依滑鼠位置做輕微 3D tilt */
   const handleCardTilt = (event, setX, setY, intensity = 24) => {
     const rect = event.currentTarget.getBoundingClientRect();
     const x = ((event.clientX - rect.left) / rect.width - 0.5) * intensity * 2;
@@ -809,16 +847,19 @@ function App() {
     setY(y);
   };
 
+  /** 滑鼠離開卡片時重置 tilt */
   const resetCardTilt = (setX, setY) => {
     setX(0);
     setY(0);
   };
 
+  // CTA「看代表作品 / 看我的故事」跳轉用的投影片索引
   const projectsIndex = slides.findIndex((slide) => slide.id === "projects");
   const aboutIndex = slides.findIndex((slide) => slide.id === "about");
 
   return (
     <div className="app-shell">
+      {/* 背景氛圍光球（純視覺，不影響互動） */}
       <motion.div
         className="ambient ambient-a"
         animate={{ x: [0, 18, -10, 0], y: [0, -14, 8, 0], scale: [1, 1.06, 0.98, 1] }}
@@ -835,6 +876,7 @@ function App() {
         transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
       />
 
+      {/* 頂部列：品牌、社群、投影片導覽、語系切換 */}
       <header className="topbar">
         <div className="brand">
           <span className="brand-kicker">Vanessa Lin</span>
@@ -891,6 +933,7 @@ function App() {
         </div>
       </header>
 
+      {/* 主視窗：橫向投影片軌道（桌面以 currentIndex 平移） */}
       <main className="viewport">
         <motion.div
           className="slides"
@@ -905,6 +948,7 @@ function App() {
               className={`slide ${index === currentIndex ? "is-active" : ""}`}
               aria-label={`${slide.label} slide`}
             >
+              {/* intro：首頁文案 + 右側「快速認識」卡片 */}
               {slide.id === "intro" && (
                 <div className="slide-grid intro-grid">
                   <motion.div
@@ -1097,6 +1141,7 @@ function App() {
                 </div>
               )}
 
+              {/* about / strengths：左側敘事 + 右側原則卡片（共用 story-grid） */}
               {(slide.id === "about" || slide.id === "strengths") && (
                 <div className="slide-grid story-grid">
                   <motion.article
@@ -1156,6 +1201,7 @@ function App() {
                 </div>
               )}
 
+              {/* work：工作經歷時間軸 */}
               {slide.id === "work" && (
                 <div className="slide-grid work-grid">
                   <motion.div
@@ -1197,6 +1243,7 @@ function App() {
                 </div>
               )}
 
+              {/* projects：Selected Work — 左側軌道選作品、右側詳情與外連 */}
               {slide.id === "projects" && (
                 <div className="slide-grid projects-grid">
                   <motion.div
@@ -1378,6 +1425,7 @@ function App() {
         </motion.div>
       </main>
 
+      {/* 底部 HUD：進度條、上一頁 / 下一頁、投影片圓點 */}
       <div className="hud">
         <div className="progress" aria-hidden="true">
           <span className="progress-line" />

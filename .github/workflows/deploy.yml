@@ -1,3 +1,4 @@
+# push 到 main 時建置並部署到 GitHub Pages
 name: Deploy static content to Pages
 
 on:
